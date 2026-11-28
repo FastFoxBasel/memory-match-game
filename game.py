@@ -81,14 +81,28 @@ class GameView:
         self.start()
 
     def _listen(self, element, event_name, callback):
-        callback_proxy = create_proxy(callback)
+        def handle_event(*args):
+            try:
+                callback(*args)
+            except Exception as error:
+                # Keep a traceback in the developer console without injecting
+                # runtime details into the player-facing page.
+                window.console.error(error)
+                self.message.textContent = "Something went wrong. Start a new game."
+
+        callback_proxy = create_proxy(handle_event)
         self._callbacks.append(callback_proxy)
         element.addEventListener(event_name, callback_proxy)
 
     def _on_board_click(self, event):
         card_button = event.target.closest("button.card")
-        if card_button is not None:
-            self.choose(int(card_button.getAttribute("data-card-id")))
+        try:
+            card_id = card_button.getAttribute("data-card-id")
+        except AttributeError:
+            # Clicking the empty area inside the grid is not a card selection.
+            return
+        if card_id is not None:
+            self.choose(int(card_id))
 
     def start(self, event=None):
         self.game.reset()
