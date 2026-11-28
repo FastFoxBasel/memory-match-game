@@ -134,9 +134,11 @@ class GameView:
 
         self.render()
         if result_type == "mismatch":
-            window.setTimeout(
-                create_proxy(lambda: self.hide_mismatch(result["ids"])), 850
+            timeout_callback = create_proxy(
+                lambda: self.hide_mismatch(result["ids"])
             )
+            self._callbacks.append(timeout_callback)
+            window.setTimeout(timeout_callback, 850)
 
     def hide_mismatch(self, card_ids):
         self.game.hide(card_ids)
