@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root { color-scheme: dark; font-family: 'DM Sans', sans-serif; background: #0b1020; color: #f8fafc; }
+* { box-sizing: border-box; }
+body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 28px 16px; background: radial-gradient(ellipse at 50% 0%, #202b4b 0, #0b1020 58%); }
+.game-shell { width: min(100%, 580px); }
+header { text-align: center; margin-bottom: 24px; }
+.eyebrow { color: #a5b4fc; text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; font-weight: 700; }
+h1 { font: 700 clamp(2.5rem, 8vw, 4rem)/1 'Space Grotesk', sans-serif; margin: 10px 0; letter-spacing: -.06em; }
+.intro { color: #aab4ca; margin: 0; }
+.scorebar { display: flex; align-items: center; gap: 20px; padding: 14px 18px; margin-bottom: 14px; border: 1px solid #29344e; background: #131b2e; border-radius: 16px; }
+.scorebar div { display: grid; gap: 2px; min-width: 56px; }
+.label { color: #9aa8c1; font-size: .75rem; }
+.scorebar strong { font: 600 1.2rem 'Space Grotesk', sans-serif; }
+button { font: inherit; }
+.restart { margin-left: auto; color: #dce4ff; background: #293653; border: 0; border-radius: 10px; padding: 10px 14px; cursor: pointer; font-weight: 700; }
+.restart:hover { background: #37486c; }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; perspective: 900px; }
+.card { aspect-ratio: 1; border: 1px solid #33415f; border-radius: 14px; background: #1a2540; color: transparent; cursor: pointer; font-size: clamp(1.6rem, 7vw, 2.65rem); transition: transform .18s, background .18s, border-color .18s; }
+.card:hover:not(:disabled) { background: #253456; transform: translateY(-2px); }
+.card.is-open, .card.is-matched { background: #e0e7ff; border-color: #a5b4fc; color: #17213b; }
+.card.is-matched { background: #bbf7d0; border-color: #86efac; cursor: default; }
+.card:focus-visible, .restart:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+.message { min-height: 24px; margin: 16px 0; color: #c1cbe0; text-align: center; }
+footer { display: flex; justify-content: space-between; gap: 12px; color: #77849c; font-size: .75rem; margin-top: 28px; }
+@media (max-width: 420px) { .board { gap: 7px; } .card { border-radius: 10px; } .scorebar { gap: 12px; padding: 12px; } footer { flex-direction: column; text-align: center; } }
