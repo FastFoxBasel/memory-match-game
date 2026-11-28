@@ -9,7 +9,7 @@ Serve the folder over HTTP (for example, `python -m http.server` from this direc
 ## Deploy
 
 1. Create a GitHub repository and push this folder's contents to its `main` branch.
-2. Import that repository in Vercel and keep the project root set to `./`. Vercel detects `api/health.py` as a Python Function; the static HTML, CSS, and browser Python files are served from the project root.
+2. Import that repository in Vercel and keep the project root set to `./`. `pyproject.toml` identifies `api.health:handler` as the Python Function entrypoint; the static HTML, CSS, and browser Python files are served from the project root.
 3. In Vercel → Project Settings → Environment Variables, add `GAME_NAME` with value `Memory Match` for Production and Preview.
 4. Redeploy, then open `/api/health` to check the JSON response.
 5. Replace the URL below with the deployed address.
