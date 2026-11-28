@@ -4,6 +4,7 @@ import asyncio
 import random
 
 from pyscript import document, window
+from pyscript.ffi import create_proxy
 
 
 SYMBOLS = ["🍋", "🚀", "🐙", "🌈", "🎧", "🍉", "🪴", "⭐"]
@@ -72,8 +73,22 @@ class GameView:
         self.moves = document.querySelector("#moves")
         self.pairs = document.querySelector("#pairs")
         self.message = document.querySelector("#message")
-        document.querySelector("#restart").addEventListener("click", self.start)
+        # JavaScript event listeners need a retained Pyodide proxy; otherwise
+        # Python may collect the callback before the user clicks it.
+        self._callbacks = []
+        self._listen(document.querySelector("#restart"), "click", self.start)
+        self._listen(self.board, "click", self._on_board_click)
         self.start()
+
+    def _listen(self, element, event_name, callback):
+        callback_proxy = create_proxy(callback)
+        self._callbacks.append(callback_proxy)
+        element.addEventListener(event_name, callback_proxy)
+
+    def _on_board_click(self, event):
+        card_button = event.target.closest("button.card")
+        if card_button is not None:
+            self.choose(int(card_button.getAttribute("data-card-id")))
 
     def start(self, event=None):
         self.game.reset()
@@ -95,6 +110,7 @@ class GameView:
             button.className = " ".join(classes)
             button.type = "button"
             button.setAttribute("role", "gridcell")
+            button.setAttribute("data-card-id", str(card["id"]))
             shown = card["open"] or card["matched"]
             button.setAttribute(
                 "aria-label",
@@ -102,8 +118,6 @@ class GameView:
             )
             button.textContent = card["symbol"] if shown else "?"
             button.disabled = card["matched"]
-            card_id = card["id"]
-            button.addEventListener("click", lambda event, item_id=card_id: self.choose(item_id))
             self.board.appendChild(button)
 
     def choose(self, card_id):
@@ -120,7 +134,9 @@ class GameView:
 
         self.render()
         if result_type == "mismatch":
-            window.setTimeout(lambda: self.hide_mismatch(result["ids"]), 850)
+            window.setTimeout(
+                create_proxy(lambda: self.hide_mismatch(result["ids"])), 850
+            )
 
     def hide_mismatch(self, card_ids):
         self.game.hide(card_ids)

@@ -15,7 +15,7 @@ button { font: inherit; }
 .restart { margin-left: auto; color: #dce4ff; background: #293653; border: 0; border-radius: 10px; padding: 10px 14px; cursor: pointer; font-weight: 700; }
 .restart:hover { background: #37486c; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; perspective: 900px; }
-.card { aspect-ratio: 1; border: 1px solid #33415f; border-radius: 14px; background: #1a2540; color: transparent; cursor: pointer; font-size: clamp(1.6rem, 7vw, 2.65rem); transition: transform .18s, background .18s, border-color .18s; }
+.card { aspect-ratio: 1; border: 1px solid #33415f; border-radius: 14px; background: #1a2540; color: #8797b8; cursor: pointer; font-size: clamp(1.6rem, 7vw, 2.65rem); transition: transform .18s, background .18s, border-color .18s; }
 .card:hover:not(:disabled) { background: #253456; transform: translateY(-2px); }
 .card.is-open, .card.is-matched { background: #e0e7ff; border-color: #a5b4fc; color: #17213b; }
 .card.is-matched { background: #bbf7d0; border-color: #86efac; cursor: default; }
