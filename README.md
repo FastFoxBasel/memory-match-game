@@ -2,6 +2,10 @@
 
 A small browser memory game built for OOP TA Session #5. Find all eight matching symbol pairs in as few moves as possible. Both the game logic and Python API run in Python; PyScript runs the browser game code through Pyodide.
 
+## Run on the web
+
+Open the following link: https://memory-match-game-ovff-nhp7q5tzu-basel-89e3.vercel.app/
+
 ## Run locally
 
 Serve the folder over HTTP (for example, `python -m http.server` from this directory) and open the local address. PyScript loads from its pinned CDN release, so an internet connection is needed. The `/api/health` status indicator works when the project is served through Vercel (or a compatible local Vercel runtime).
