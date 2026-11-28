@@ -1,10 +1,10 @@
 # Memory Match
 
-A small browser memory game built for OOP TA Session #5. Find all eight matching symbol pairs in as few moves as possible.
+A small browser memory game built for OOP TA Session #5. Find all eight matching symbol pairs in as few moves as possible. Both the game logic and Python API run in Python; PyScript runs the browser game code through Pyodide.
 
 ## Run locally
 
-Open `index.html` in a browser to play. The `/api/health` status indicator works when the project is served through Vercel (or a compatible local Vercel runtime).
+Serve the folder over HTTP (for example, `python -m http.server` from this directory) and open the local address. PyScript loads from its pinned CDN release, so an internet connection is needed. The `/api/health` status indicator works when the project is served through Vercel (or a compatible local Vercel runtime).
 
 ## Deploy
 
